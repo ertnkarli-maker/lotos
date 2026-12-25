@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#14130d">
+    <title>Loto Tahmin Pro</title>
+    <style>
+        :root {
+            --bg-dark: #14130d;
+            --card-bg: rgba(31, 33, 22, 0.78);
+            --card-border: rgba(234, 179, 8, 0.16);
+            --mustard-bright: #facc15;
+            --mustard: #eab308;
+            --mustard-deep: #a16207;
+            --mint-bright: #6ee7b7;
+            --mint: #34d399;
+            --mint-deep: #059669;
+            --olive: #84cc16;
+            --text-main: #fefce8;
+            --text-muted: #b8be9f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(234, 179, 8, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 88% 82%, rgba(52, 211, 153, 0.19) 0%, transparent 48%),
+                radial-gradient(circle at 52% 48%, rgba(132, 204, 22, 0.08) 0%, transparent 60%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 14px 48px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        header {
+            text-align: center;
+            padding: 6px 0;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .side-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #fef08a;
+            background: linear-gradient(145deg, rgba(253, 224, 71, 0.16), rgba(20, 22, 14, 0.94) 55%, rgba(16, 185, 129, 0.18));
+            border: 1px solid rgba(253, 224, 71, 0.36);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.75);
+            box-shadow:
+                0 10px 22px rgba(0, 0, 0, 0.58),
+                0 3px 10px rgba(234, 179, 8, 0.18),
+                inset 0 1px 2px rgba(255, 255, 255, 0.25),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .side-pill:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 14px 26px rgba(0, 0, 0, 0.65),
+                0 5px 14px rgba(110, 231, 183, 0.22),
+                inset 0 1px 3px rgba(255, 255, 255, 0.32);
+        }
+
+        .side-pill-right {
+            color: #6ee7b7;
+            border-color: rgba(110, 231, 183, 0.42);
+            font-style: italic;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 22px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(253, 224, 71, 0.24), rgba(31, 33, 22, 0.92) 48%, rgba(16, 185, 129, 0.24));
+            border: 1px solid rgba(253, 224, 71, 0.48);
+            box-shadow:
+                0 12px 26px rgba(0, 0, 0, 0.55),
+                0 4px 12px rgba(234, 179, 8, 0.24),
+                inset 0 2px 3px rgba(255, 255, 255, 0.32),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .brand-badge:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 16px 32px rgba(0, 0, 0, 0.62),
+                0 6px 18px rgba(110, 231, 183, 0.25),
+                inset 0 2px 4px rgba(255, 255, 255, 0.4),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.48);
+        }
+
+        h1 {
+            font-size: 1.72rem;
+            font-weight: 900;
+            letter-spacing: -0.4px;
+            background: linear-gradient(135deg, #fef08a, #eab308 55%, #6ee7b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+            margin: 0;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .nav-tabs {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 6px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(254, 252, 232, 0.08);
+        }
+
+        .nav-btn {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.22));
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 13px;
+            padding: 10px 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+            line-height: 1.25;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-1px);
+            color: var(--text-main);
+            box-shadow: 0 7px 16px rgba(0, 0, 0, 0.45);
+        }
+
+        .nav-btn:active {
+            transform: translateY(1px);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #eab308, #ca8a04 55%, #10b981);
+            color: #12150c;
+            border-color: rgba(254, 240, 138, 0.6);
+            box-shadow: 0 8px 20px rgba(234, 179, 8, 0.35), 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .tab-panel {
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .tab-panel.active {
+            display: flex;
+        }
+
+        .selector-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 6px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .col-btn {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.25));
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 13px;
+            padding: 10px 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .col-btn.active {
+            background: linear-gradient(135deg, #eab308, #a16207);
+            color: #14130d;
+            border-color: rgba(253, 224, 71, 0.55);
+            box-shadow: 0 6px 16px rgba(234, 179, 8, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .columns-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .column-card, .panel-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 16px 14px 18px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+        }
+
+        .col-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding: 0 4px;
+        }
+
+        .col-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .col-sum {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .balls-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 7px;
+            justify-items: center;
+        }
+
+        .ball {
+            width: 100%;
+            max-width: 52px;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #11150c;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+            box-shadow:
+                0 7px 15px rgba(0, 0, 0, 0.42),
+                inset 0 2px 4px rgba(255, 255, 255, 0.55),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+            transform: scale(0.75);
+            opacity: 0;
+            animation: popIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .theme-0 .ball {
+            background: linear-gradient(145deg, #fde047, #ca8a04);
+        }
+        .theme-0 .col-badge {
+            background: rgba(234, 179, 8, 0.18);
+            color: #fde047;
+            border: 1px solid rgba(234, 179, 8, 0.32);
+        }
+
+        .theme-1 .ball {
+            background: linear-gradient(145deg, #6ee7b7, #059669);
+        }
+        .theme-1 .col-badge {
+            background: rgba(52, 211, 153, 0.18);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, 0.32);
+        }
+
+        .theme-2 .ball {
+            background: linear-gradient(145deg, #bef264, #4d7c0f);
+        }
+        .theme-2 .col-badge {
+            background: rgba(132, 204, 22, 0.18);
+            color: #bef264;
+            border: 1px solid rgba(132, 204, 22, 0.32);
+        }
+
+        @keyframes popIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .primary-row {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-generate {
+            width: 100%;
+            border: 1px solid rgba(167, 243, 208, 0.45);
+            border-radius: 16px;
+            padding: 15px 12px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #0b1912;
+            background: linear-gradient(135deg, #6ee7b7, #10b981 60%, #047857);
+            box-shadow: 0 10px 24px rgba(16, 185, 129, 0.36), 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(16, 185, 129, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+
+        .btn-generate:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .btn-save {
+            width: 100%;
+            border: 1px solid rgba(254, 240, 138, 0.5);
+            border-radius: 16px;
+            padding: 15px 12px;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #1c1604;
+            background: linear-gradient(135deg, #fde047, #eab308 65%, #a16207);
+            box-shadow: 0 10px 22px rgba(234, 179, 8, 0.32), 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-save:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .secondary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.28));
+            color: var(--text-main);
+            border: 1px solid rgba(234, 179, 8, 0.22);
+            border-radius: 14px;
+            padding: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-1px);
+            border-color: rgba(110, 231, 183, 0.45);
+            box-shadow: 0 9px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        .autosave-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        .switch-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .json-card {
+            background: #0d1009;
+            border: 1px solid rgba(234, 179, 8, 0.24);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+        }
+
+        .json-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: rgba(234, 179, 8, 0.07);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            cursor: pointer;
+        }
+
+        .json-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: #fde047;
+        }
+
+        .json-toggle {
+            font-size: 0.75rem;
+            color: var(--mint-bright);
+            font-weight: 600;
+        }
+
+        .json-box {
+            padding: 14px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.76rem;
+            line-height: 1.5;
+            color: #a7f3d0;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .json-box.collapsed {
+            display: none;
+        }
+
+        .section-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .section-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+        .section-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.45;
+        }
+
+        .form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .field-input, .field-select {
+            width: 100%;
+            background: rgba(10, 12, 7, 0.75);
+            color: var(--text-main);
+            border: 1px solid rgba(234, 179, 8, 0.25);
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 0.88rem;
+            outline: none;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+        }
+
+        .field-input:focus, .field-select:focus {
+            border-color: var(--mint-bright);
+        }
+
+        .btn-danger-sm {
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0.22), rgba(127, 29, 29, 0.35));
+            color: #fecaca;
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .btn-mini {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.3));
+            color: var(--text-main);
+            border: 1px solid rgba(234, 179, 8, 0.24);
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
+        }
+
+        .list-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-card {
+            background: rgba(12, 14, 8, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .item-meta {
+            font-size: 0.78rem;
+            color: var(--mint-bright);
+            font-weight: 700;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .mini-balls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .mini-ball {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #12150c;
+            background: linear-gradient(145deg, #fde047, #6ee7b7);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .stat-box {
+            background: rgba(10, 12, 7, 0.7);
+            border: 1px solid rgba(110, 231, 183, 0.2);
+            border-radius: 14px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+        .stat-lbl {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 20px 12px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border: 1px dashed rgba(234, 179, 8, 0.25);
+            border-radius: 14px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(18, 22, 13, 0.96);
+            color: #6ee7b7;
+            border: 1px solid rgba(110, 231, 183, 0.45);
+            padding: 11px 22px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-row">
+                <span class="side-pill">3 ♾️ 6 ♾️ 9</span>
+                <div class="brand-badge">
+                    <h1>Loto Tahmin</h1>
+                </div>
+                <span class="side-pill side-pill-right">by Ertan</span>
+            </div>
+            <p class="subtitle">Geçmiş, eski çekilişler ve analiz tahmini</p>
+        </header>
+
+        <nav class="nav-tabs" role="tablist" aria-label="Uygulama Bölümleri">
+            <button class="nav-btn active" data-tab="generator" type="button">🎲 Tahmin Üretici</button>
+            <button class="nav-btn" data-tab="draws" type="button">🗂️ Eski Çekilişler</button>
+            <button class="nav-btn" data-tab="ai-predict" type="button">📊 Çekiliş Tahmini</button>
+        </nav>
+
+        <!-- 1. TAHMİN ÜRETİCİ -->
+        <section class="tab-panel active" id="tab-generator">
+            <div class="selector-card" role="group" aria-label="Kolon Sayısı">
+                <button class="col-btn" data-count="1" type="button">1 Kolon</button>
+                <button class="col-btn" data-count="2" type="button">2 Kolon</button>
+                <button class="col-btn active" data-count="3" type="button">3 Kolon</button>
+            </div>
+
+            <div class="columns-wrapper" id="columnsWrapper"></div>
+
+            <div class="actions">
+                <div class="primary-row">
+                    <button class="btn-generate" id="btnGenerate" type="button">
+                        <span>🎲</span> Yeni Tahmin Üret
+                    </button>
+                    <button class="btn-save" id="btnSaveHistory" type="button">💾 Kaydet</button>
+                </div>
+                <div class="secondary-row">
+                    <button class="btn-secondary" id="btnCopyJson" type="button">📋 JSON Kopyala</button>
+                    <button class="btn-secondary" id="btnDownloadJson" type="button">⬇️ JSON İndir</button>
+                </div>
+                <div class="autosave-bar">
+                    <label class="switch-label">
+                        <input type="checkbox" id="autoSaveToggle">
+                        <span>Her üretimde otomatik kaydet</span>
+                    </label>
+                    <span id="historyCountBadge">0 kayıt</span>
+                </div>
+            </div>
+
+            <div class="json-card">
+                <div class="json-header" id="jsonHeader">
+                    <span class="json-title">JSON ÇIKTISI</span>
+                    <span class="json-toggle" id="jsonToggleText">Gizle</span>
+                </div>
+                <pre class="json-box" id="jsonOutput">{}</pre>
+            </div>
+
+            <div class="panel-card">
+                <div class="section-title-row">
+                    <span class="section-title">Kayıtlı / Geçmiş Tahminler</span>
+                    <button class="btn-danger-sm" id="btnClearHistory" type="button">Tümünü Sil</button>
+                </div>
+                <div class="list-stack" id="historyList"></div>
+            </div>
+        </section>
+
+        <!-- 2. ESKİ ÇEKİLİŞLER -->
+        <section class="tab-panel" id="tab-draws">
+            <div class="panel-card">
+                <div class="section-title-row">
+                    <span class="section-title">Eski Çekiliş Ekle</span>
+                    <button class="btn-mini" id="btnSampleDraws" type="button">+ Örnek Veri</button>
+                </div>
+                <p class="section-sub">1–60 arasında 6 benzersiz sayı girin (boşluk, virgül veya tire ile ayırabilirsiniz). Veriler tarayıcınızda saklanır.</p>
+                <form class="form-grid" id="drawForm">
+                    <div class="input-row">
+                        <input class="field-input" type="date" id="drawDate" required>
+                        <input class="field-input" type="text" id="drawLabel" placeholder="Çekiliş No / Not (opsiyonel)">
+                    </div>
+                    <input class="field-input" type="text" id="drawNumbers" placeholder="Örn: 4, 17, 23, 38, 49, 58" required>
+                    <div class="secondary-row">
+                        <button class="btn-generate" type="submit">➕ Çekilişi Kaydet</button>
+                        <button class="btn-secondary" type="button" id="btnExportDraws">⬇️ Çekiliş JSON</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel-card">
+                <div class="section-title-row">
+                    <span class="section-title">Kayıtlı Eski Çekilişler (<span id="drawsCount">0</span>)</span>
+                    <button class="btn-danger-sm" id="btnClearDraws" type="button">Tümünü Sil</button>
+                </div>
+                <div class="list-stack" id="drawsList"></div>
+            </div>
+        </section>
+
+        <!-- 3. ÇEKİLİŞ BAZLI TAHMİN (AYRI ÖZELLİK) -->
+        <section class="tab-panel" id="tab-ai-predict">
+            <div class="panel-card">
+                <div class="section-title-row">
+                    <span class="section-title">Çekiliş Verisine Dayalı Tahmin</span>
+                </div>
+                <p class="section-sub">Eski çekilişlerdeki sayı frekansı, gecikme (soğuk/sıcak) ve ağırlıklı olasılık dağılımına göre ayrı bir tahmin kuponu üretir.</p>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-val" id="statDrawCount">0</div>
+                        <div class="stat-lbl">Çekiliş</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-val" id="statHotNum">-</div>
+                        <div class="stat-lbl">En Sık</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-val" id="statColdNum">-</div>
+                        <div class="stat-lbl">En Gecikmiş</div>
+                    </div>
+                </div>
+
+                <div class="form-grid" style="margin-bottom: 12px;">
+                    <div class="input-row">
+                        <select class="field-select" id="strategySelect">
+                            <option value="balanced">Dengeli (Frekans + Gecikme)</option>
+                            <option value="hot">Sıcak Sayılar Ağırlıklı</option>
+                            <option value="overdue">Gecikmiş Sayılar Ağırlıklı</option>
+                        </select>
+                        <select class="field-select" id="aiColCount">
+                            <option value="1">1 Kolon</option>
+                            <option value="2">2 Kolon</option>
+                            <option value="3" selected>3 Kolon</option>
+                        </select>
+                    </div>
+                    <div class="primary-row">
+                        <button class="btn-generate" id="btnGenerateFromDraws" type="button">📊 Analizle Tahmin Üret</button>
+                        <button class="btn-save" id="btnSendAiToHistory" type="button">💾 Geçmişe Ekle</button>
+                    </div>
+                </div>
+
+                <div class="columns-wrapper" id="aiColumnsWrapper"></div>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast">İşlem başarılı!</div>
+
+    <script>
+        const STORAGE_KEYS = {
+            history: 'lotto_6_60_history_v1',
+            autosave: 'lotto_6_60_autosave_v1',
+            draws: 'lotto_6_60_past_draws_v1'
+        };
+
+        let columnCount = 3;
+        let currentData = null;
+        let currentAiData = null;
+        let historyItems = [];
+        let pastDraws = [];
+
+        function loadStorage() {
+            try {
+                historyItems = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+                if (!Array.isArray(historyItems)) historyItems = [];
+            } catch { historyItems = []; }
+
+            try {
+                pastDraws = JSON.parse(localStorage.getItem(STORAGE_KEYS.draws) || '[]');
+                if (!Array.isArray(pastDraws)) pastDraws = [];
+            } catch { pastDraws = []; }
+
+            const autoSave = localStorage.getItem(STORAGE_KEYS.autosave) === 'true';
+            document.getElementById('autoSaveToggle').checked = autoSave;
+        }
+
+        function saveHistoryStorage() {
+            localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(historyItems.slice(0, 50)));
+            renderHistory();
+        }
+
+        function saveDrawsStorage() {
+            localStorage.setItem(STORAGE_KEYS.draws, JSON.stringify(pastDraws.slice(0, 200)));
+            renderDraws();
+            updateDrawStats();
+        }
+
+        function createUniqueSet() {
+            const nums = new Set();
+            while (nums.size < 6) {
+                nums.add(Math.floor(Math.random() * 60) + 1);
+            }
+            return Array.from(nums).sort((a, b) => a - b);
+        }
+
+        function buildColumnsPayload(count, source = 'random', customSets = null) {
+            const kolonlar = [];
+            for (let i = 0; i < count; i++) {
+                const numbers = customSets && customSets[i] ? customSets[i] : createUniqueSet();
+                const sum = numbers.reduce((acc, n) => acc + n, 0);
+                kolonlar.push({
+                    kolon: i + 1,
+                    sayilar: numbers,
+                    toplam: sum
+                });
+            }
+            const now = new Date();
+            return {
+                id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                oyun: '6/60',
+                aralik: '1-60',
+                kaynak: source,
+                kolon_sayisi: count,
+                kolonlar,
+                tarih: now.toLocaleString('tr-TR')
+            };
+        }
+
+        function renderColumnsToWrapper(wrapperId, kolonlar) {
+            const wrapper = document.getElementById(wrapperId);
+            wrapper.innerHTML = '';
+            kolonlar.forEach((k, i) => {
+                const card = document.createElement('div');
+                card.className = `column-card theme-${i % 3}`;
+                const ballsHTML = k.sayilar
+                    .map((num, idx) => `<div class="ball" style="animation-delay: ${(i * 0.06) + (idx * 0.04)}s">${num}</div>`)
+                    .join('');
+                card.innerHTML = `
+                    <div class="col-header">
+                        <span class="col-badge">${k.kolon}. Kolon</span>
+                        <span class="col-sum">Σ Toplam: ${k.toplam}</span>
+                    </div>
+                    <div class="balls-row">${ballsHTML}</div>
+                `;
+                wrapper.appendChild(card);
+            });
+        }
+
+        function generateAll(skipAutoSave = false) {
+            currentData = buildColumnsPayload(columnCount, 'random');
+            renderColumnsToWrapper('columnsWrapper', currentData.kolonlar);
+            document.getElementById('jsonOutput').textContent = JSON.stringify(currentData, null, 2);
+
+            if (!skipAutoSave && document.getElementById('autoSaveToggle').checked) {
+                addToHistory(currentData, true);
+            }
+        }
+
+        function addToHistory(payload, silent = false) {
+            if (!payload) return;
+            const copy = {
+                ...payload,
+                id: 'rec_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                tarih: new Date().toLocaleString('tr-TR')
+            };
+            historyItems.unshift(copy);
+            historyItems = historyItems.slice(0, 50);
+            saveHistoryStorage();
+            if (!silent) showToast('Geçmişe kaydedildi!');
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            document.getElementById('historyCountBadge').textContent = `${historyItems.length} kayıt`;
+            if (!historyItems.length) {
+                list.innerHTML = '<div class="empty-state">Henüz kayıtlı tahmin yok.</div>';
+                return;
+            }
+            list.innerHTML = historyItems.map((item, idx) => {
+                const tag = item.kaynak === 'draw-analysis' ? ' • Analiz' : '';
+                const colsHtml = item.kolonlar.map(k => `
+                    <div style="margin-top:6px;">
+                        <span style="font-size:0.72rem;color:#b8be9f;">${k.kolon}. Kolon (Σ ${k.toplam})</span>
+                        <div class="mini-balls">${k.sayilar.map(n => `<span class="mini-ball">${n}</span>`).join('')}</div>
+                    </div>
+                `).join('');
+                return `
+                    <div class="item-card">
+                        <div class="item-top">
+                            <span class="item-meta">${item.tarih} • ${item.kolon_sayisi} Kolon${tag}</span>
+                            <div class="item-actions">
+                                <button class="btn-mini" data-hist-load="${idx}" type="button">Yükle</button>
+                                <button class="btn-mini" data-hist-copy="${idx}" type="button">Kopyala</button>
+                                <button class="btn-danger-sm" data-hist-del="${idx}" type="button">Sil</button>
+                            </div>
+                        </div>
+                        ${colsHtml}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function parseSixNumbers(raw) {
+            const parts = raw
+                .split(/[\s,;\-|]+/)
+                .map(s => s.trim())
+                .filter(Boolean);
+            if (parts.length !== 6) return { error: 'Tam olarak 6 sayı girmelisiniz.' };
+            const set = new Set();
+            for (const p of parts) {
+                if (!/^\d+$/.test(p)) return { error: 'Sadece tam sayı girebilirsiniz.' };
+                const n = Number(p);
+                if (n < 1 || n > 60) return { error: 'Sayılar 1 ile 60 arasında olmalıdır.' };
+                set.add(n);
+            }
+            if (set.size !== 6) return { error: '6 sayı birbirinden farklı olmalıdır.' };
+            return { numbers: Array.from(set).sort((a, b) => a - b) };
+        }
+
+        function renderDraws() {
+            const list = document.getElementById('drawsList');
+            document.getElementById('drawsCount').textContent = pastDraws.length;
+            if (!pastDraws.length) {
+                list.innerHTML = '<div class="empty-state">Henüz eski çekiliş girilmemiş. Yukarıdan ekleyebilir veya Örnek Veri yükleyebilirsiniz.</div>';
+                return;
+            }
+            list.innerHTML = pastDraws.map((d, idx) => `
+                <div class="item-card">
+                    <div class="item-top">
+                        <span class="item-meta">${d.tarih}${d.not ? ' • ' + escapeHtml(d.not) : ''}</span>
+                        <button class="btn-danger-sm" data-draw-del="${idx}" type="button">Sil</button>
+                    </div>
+                    <div class="mini-balls">${d.sayilar.map(n => `<span class="mini-ball">${n}</span>`).join('')}</div>
+                </div>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function computeDrawMetrics() {
+            const freq = Array(61).fill(0);
+            const lastSeen = Array(61).fill(pastDraws.length + 1);
+
+            pastDraws.forEach((draw, idx) => {
+                draw.sayilar.forEach(n => {
+                    freq[n] += 1;
+                    if (idx < lastSeen[n]) lastSeen[n] = idx;
+                });
+            });
+
+            let hotNum = '-', hotMax = -1;
+            let coldNum = '-', coldMax = -1;
+            for (let n = 1; n <= 60; n++) {
+                if (freq[n] > hotMax) { hotMax = freq[n]; hotNum = n; }
+                if (lastSeen[n] > coldMax) { coldMax = lastSeen[n]; coldNum = n; }
+            }
+            return { freq, lastSeen, hotNum, coldNum };
+        }
+
+        function updateDrawStats() {
+            document.getElementById('statDrawCount').textContent = pastDraws.length;
+            if (!pastDraws.length) {
+                document.getElementById('statHotNum').textContent = '-';
+                document.getElementById('statColdNum').textContent = '-';
+                return;
+            }
+            const { hotNum, coldNum } = computeDrawMetrics();
+            document.getElementById('statHotNum').textContent = hotNum;
+            document.getElementById('statColdNum').textContent = coldNum;
+        }
+
+        function weightedPickSix(weights) {
+            const chosen = new Set();
+            while (chosen.size < 6) {
+                let total = 0;
+                for (let n = 1; n <= 60; n++) {
+                    if (!chosen.has(n)) total += weights[n];
+                }
+                let r = Math.random() * total;
+                for (let n = 1; n <= 60; n++) {
+                    if (chosen.has(n)) continue;
+                    r -= weights[n];
+                    if (r <= 0) {
+                        chosen.add(n);
+                        break;
+                    }
+                }
+            }
+            return Array.from(chosen).sort((a, b) => a - b);
+        }
+
+        function generateFromDraws() {
+            const count = Number(document.getElementById('aiColCount').value);
+            const strategy = document.getElementById('strategySelect').value;
+
+            if (!pastDraws.length) {
+                showToast('Önce en az 1 eski çekiliş ekleyin!');
+                return;
+            }
+
+            const { freq, lastSeen } = computeDrawMetrics();
+            const weights = Array(61).fill(1);
+            for (let n = 1; n <= 60; n++) {
+                if (strategy === 'hot') {
+                    weights[n] = 1 + freq[n] * 2.5;
+                } else if (strategy === 'overdue') {
+                    weights[n] = 1 + lastSeen[n] * 1.8;
+                } else {
+                    weights[n] = 1 + freq[n] * 1.3 + lastSeen[n] * 0.9;
+                }
+            }
+
+            const sets = Array.from({ length: count }, () => weightedPickSix(weights));
+            currentAiData = buildColumnsPayload(count, 'draw-analysis', sets);
+            renderColumnsToWrapper('aiColumnsWrapper', currentAiData.kolonlar);
+            showToast('Çekiliş analizine göre tahmin üretildi!');
+        }
+
+        function copyText(text, okMsg) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+            } else {
+                fallbackCopy(text, okMsg);
+            }
+        }
+
+        function fallbackCopy(text, okMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(okMsg);
+            } catch {
+                showToast('Kopyalama başarısız.');
+            }
+            ta.remove();
+        }
+
+        function downloadJsonFile(obj, filename) {
+            const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2100);
+        }
+
+        // Olay Bağlantıları
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tab = btn.dataset.tab;
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+            });
+        });
+
+        document.querySelectorAll('.col-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                columnCount = Number(btn.dataset.count);
+                document.querySelectorAll('.col-btn').forEach(b => b.classList.toggle('active', b === btn));
+                generateAll();
+            });
+        });
+
+        document.getElementById('btnGenerate').addEventListener('click', () => generateAll(false));
+        document.getElementById('btnSaveHistory').addEventListener('click', () => addToHistory(currentData, false));
+
+        document.getElementById('autoSaveToggle').addEventListener('change', (e) => {
+            localStorage.setItem(STORAGE_KEYS.autosave, String(e.target.checked));
+            showToast(e.target.checked ? 'Oto kayıt aktif' : 'Oto kayıt kapalı');
+        });
+
+        document.getElementById('btnCopyJson').addEventListener('click', () => {
+            if (!currentData) return;
+            copyText(JSON.stringify(currentData, null, 2), 'JSON panoya kopyalandı!');
+        });
+
+        document.getElementById('btnDownloadJson').addEventListener('click', () => {
+            if (!currentData) return;
+            downloadJsonFile(currentData, `tahmin_6_60_${columnCount}_kolon_${Date.now()}.json`);
+            showToast('JSON dosyası indirildi!');
+        });
+
+        document.getElementById('jsonHeader').addEventListener('click', () => {
+            const box = document.getElementById('jsonOutput');
+            const collapsed = box.classList.toggle('collapsed');
+            document.getElementById('jsonToggleText').textContent = collapsed ? 'Göster' : 'Gizle';
+        });
+
+        document.getElementById('btnClearHistory').addEventListener('click', () => {
+            historyItems = [];
+            saveHistoryStorage();
+            showToast('Geçmiş temizlendi.');
+        });
+
+        document.getElementById('historyList').addEventListener('click', (e) => {
+            const loadIdx = e.target.dataset.histLoad;
+            const copyIdx = e.target.dataset.histCopy;
+            const delIdx = e.target.dataset.histDel;
+
+            if (loadIdx !== undefined) {
+                const item = historyItems[Number(loadIdx)];
+                if (!item) return;
+                columnCount = item.kolon_sayisi;
+                document.querySelectorAll('.col-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.count) === columnCount));
+                currentData = { ...item };
+                renderColumnsToWrapper('columnsWrapper', currentData.kolonlar);
+                document.getElementById('jsonOutput').textContent = JSON.stringify(currentData, null, 2);
+                showToast('Kayıt üreticiye yüklendi!');
+            } else if (copyIdx !== undefined) {
+                const item = historyItems[Number(copyIdx)];
+                if (item) copyText(JSON.stringify(item, null, 2), 'Kayıt JSON kopyalandı!');
+            } else if (delIdx !== undefined) {
+                historyItems.splice(Number(delIdx), 1);
+                saveHistoryStorage();
+                showToast('Kayıt silindi.');
+            }
+        });
+
+        // Eski Çekilişler Formu
+        document.getElementById('drawForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const dateVal = document.getElementById('drawDate').value;
+            const labelVal = document.getElementById('drawLabel').value.trim();
+            const rawNums = document.getElementById('drawNumbers').value;
+            const parsed = parseSixNumbers(rawNums);
+            if (parsed.error) {
+                showToast(parsed.error);
+                return;
+            }
+            pastDraws.unshift({
+                tarih: dateVal || new Date().toISOString().slice(0, 10),
+                not: labelVal,
+                sayilar: parsed.numbers
+            });
+            saveDrawsStorage();
+            document.getElementById('drawNumbers').value = '';
+            document.getElementById('drawLabel').value = '';
+            showToast('Eski çekiliş kaydedildi!');
+        });
+
+        document.getElementById('btnSampleDraws').addEventListener('click', () => {
+            const samples = [
+                { tarih: '2026-12-20', not: 'Hafta Sonu', sayilar: [5, 14, 27, 39, 46, 58] },
+                { tarih: '2026-12-16', not: 'Çarşamba', sayilar: [3, 14, 22, 35, 49, 60] },
+                { tarih: '2026-12-13', not: 'Pazar', sayilar: [9, 18, 27, 41, 52, 59] },
+                { tarih: '2026-12-09', not: 'Çarşamba', sayilar: [1, 12, 27, 33, 44, 55] }
+            ];
+            pastDraws = [...samples, ...pastDraws].slice(0, 200);
+            saveDrawsStorage();
+            showToast('Örnek eski çekilişler eklendi!');
+        });
+
+        document.getElementById('btnExportDraws').addEventListener('click', () => {
+            downloadJsonFile({ oyun: '6/60', cekilisler: pastDraws }, `eski_cekilisler_6_60_${Date.now()}.json`);
+            showToast('Çekiliş JSON indirildi!');
+        });
+
+        document.getElementById('btnClearDraws').addEventListener('click', () => {
+            pastDraws = [];
+            saveDrawsStorage();
+            showToast('Eski çekilişler temizlendi.');
+        });
+
+        document.getElementById('drawsList').addEventListener('click', (e) => {
+            const delIdx = e.target.dataset.drawDel;
+            if (delIdx !== undefined) {
+                pastDraws.splice(Number(delIdx), 1);
+                saveDrawsStorage();
+                showToast('Çekiliş silindi.');
+            }
+        });
+
+        // Çekiliş Bazlı Tahmin
+        document.getElementById('btnGenerateFromDraws').addEventListener('click', generateFromDraws);
+        document.getElementById('btnSendAiToHistory').addEventListener('click', () => {
+            if (!currentAiData) {
+                showToast('Önce analizle tahmin üretin!');
+                return;
+            }
+            addToHistory(currentAiData, false);
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('drawDate').value = new Date().toISOString().slice(0, 10);
+            loadStorage();
+            renderHistory();
+            renderDraws();
+            updateDrawStats();
+            generateAll(true);
+        });
+    </script>
+</body>
+</html>
